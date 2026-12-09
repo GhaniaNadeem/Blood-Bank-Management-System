@@ -1,0 +1,55 @@
+# Project: Project1
+# Makefile created by Embarcadero Dev-C++ 6.3
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = BloodBankManagement.o BloodComponent.o DonationRecord.o Donor.o HospitalRequest.o main.o Patient.o Person.o Staff.o TestedBlood.o
+LINKOBJ  = BloodBankManagement.o BloodComponent.o DonationRecord.o Donor.o HospitalRequest.o main.o Patient.o Person.o Staff.o TestedBlood.o
+LIBS     = -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib" -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/lib" -static-libgcc
+INCS     = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include"
+CXXINCS  = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include/c++"
+BIN      = oppl.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+DEL      = C:\Program Files (x86)\Embarcadero\Dev-Cpp\devcpp.exe INTERNAL_DEL
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${DEL} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+BloodBankManagement.o: BloodBankManagement.cpp
+	$(CPP) -c BloodBankManagement.cpp -o BloodBankManagement.o $(CXXFLAGS)
+
+BloodComponent.o: BloodComponent.cpp
+	$(CPP) -c BloodComponent.cpp -o BloodComponent.o $(CXXFLAGS)
+
+DonationRecord.o: DonationRecord.cpp
+	$(CPP) -c DonationRecord.cpp -o DonationRecord.o $(CXXFLAGS)
+
+Donor.o: Donor.cpp
+	$(CPP) -c Donor.cpp -o Donor.o $(CXXFLAGS)
+
+HospitalRequest.o: HospitalRequest.cpp
+	$(CPP) -c HospitalRequest.cpp -o HospitalRequest.o $(CXXFLAGS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+Patient.o: Patient.cpp
+	$(CPP) -c Patient.cpp -o Patient.o $(CXXFLAGS)
+
+Person.o: Person.cpp
+	$(CPP) -c Person.cpp -o Person.o $(CXXFLAGS)
+
+Staff.o: Staff.cpp
+	$(CPP) -c Staff.cpp -o Staff.o $(CXXFLAGS)
+
+TestedBlood.o: TestedBlood.cpp
+	$(CPP) -c TestedBlood.cpp -o TestedBlood.o $(CXXFLAGS)
